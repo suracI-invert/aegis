@@ -1,0 +1,19 @@
+from collections.abc import AsyncIterable
+from typing import Protocol
+
+from ..types import datatypes as _d
+
+
+class TaskHandler[T](Protocol):
+    async def get_result(self) -> T: ...
+
+
+class TaskScheduler(Protocol):
+    async def schedule[T = None](self, task: _d.ActivityTask[T]) -> TaskHandler[T]: ...
+    def poll_workflows(self) -> AsyncIterable[_d.WorkflowExecution]: ...
+    async def log_result[T](self, task: _d.ActivityTask[T], ret: T): ...
+    async def log_error[E](self, task: _d.ActivityTask[E], error: _d.ErrorLog): ...
+
+
+class WorkflowTaskExecution(Protocol):
+    async def execute(self): ...

@@ -1,0 +1,11 @@
+project-includes = ["src", "aegis-core/src", "sqlalchemy-backend/src", "rust-backend/src"]
+project-excludes = [
+    "tests/**",
+    "**/__pycache__/**",
+    "**/.venv/**",
+    "**/node_modules/**",
+    "**/.[!/.]*/**",
+]
+use-ignore-files = true
+search-path = ["src", "aegis-core/src", "sqlalchemy-backend/src", "rust-backend/src"]
+disable-search-path-heuristics = false

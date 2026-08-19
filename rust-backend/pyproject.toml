@@ -1,0 +1,25 @@
+[project]
+name = "rust-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "hoang.minh.quan", email = "hoang.minh.quan@sun-asterisk.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+rust-backend = "rust_backend:main"
+
+[tool.maturin]
+module-name = "rust_backend._core"
+python-packages = ["rust_backend"]
+python-source = "src"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.rs" }, { file = "Cargo.toml" }, { file = "Cargo.lock" }]
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"

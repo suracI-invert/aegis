@@ -13,10 +13,13 @@ wheels/
 .env
 
 latex/
-docs/
 examples/
 scripts/
 deploy/
 .github/
 
 .pytest_cache/
+
+target/
+
+docs/superpowers

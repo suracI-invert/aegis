@@ -29,5 +29,27 @@ async def check_schema(engine: sa_async.AsyncEngine):
 
 async def run_migrations(engine: sa_async.AsyncEngine):
     """Run pending migrations."""
-    async with engine.begin() as conn:
+    async with engine.begin() as _:
         ...
+
+
+def _migration_version_one():
+    return "CREATE SCHEMA IF NOT EXISTS 'aegis'"
+
+
+def _migration_version_two():
+    return (
+        "SELECT table_name FROM information_schema.tables"
+        "WHERE table_schema = 'aegis' AND table_name = 'aegis_migrations'"
+    )
+
+
+def _migration_version_three():
+    return "CREATE TABLE aegis.dbos_migrations (version BIGINT NOT NULL PRIMARY KEY)"
+
+
+MIGRAIONS = [
+    _migration_version_one(),
+    _migration_version_two(),
+    _migration_version_three(),
+]
